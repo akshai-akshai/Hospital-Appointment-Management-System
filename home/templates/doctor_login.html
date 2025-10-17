@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <title>Doctor Login | HealthCare Plus</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #00b4db, #0083b0);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .login-card {
+      background-color: #ffffff;
+      padding: 30px 25px;
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      width: 350px;
+      text-align: center;
+      animation: fadeIn 0.7s ease;
+    }
+
+    .login-card h2 {
+      margin-bottom: 20px;
+      color: #0077b6;
+      font-weight: 700;
+    }
+
+    .form-control {
+      border-radius: 10px;
+      padding: 10px;
+      border: 1px solid #ccc;
+    }
+
+    .btn-login {
+      background-color: #0077b6;
+      color: white;
+      border-radius: 10px;
+      padding: 10px;
+      font-weight: 600;
+      transition: 0.3s;
+    }
+
+    .btn-login:hover {
+      background-color: #0096c7;
+      transform: scale(1.05);
+    }
+
+    .error-text {
+      color: red;
+      margin-top: 10px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="login-card">
+    <img src="https://cdn-icons-png.flaticon.com/512/3774/3774299.png" alt="Doctor Icon" width="80" class="mb-3">
+    <h2>Doctor Login</h2>
+
+    <form method="POST">
+      {% csrf_token %}
+      <input type="email" name="email" placeholder="Enter Email" class="form-control mb-3" required>
+      <input type="password" name="password" placeholder="Enter Password" class="form-control mb-3" required>
+      <button type="submit" class="btn btn-login w-100">Login</button>
+    </form>
+
+    {% if error %}
+      <p class="error-text">{{ error }}</p>
+    {% endif %}
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
